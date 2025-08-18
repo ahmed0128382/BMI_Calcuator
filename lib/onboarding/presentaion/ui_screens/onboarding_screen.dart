@@ -1,4 +1,5 @@
 import 'package:bmi/colors.dart';
+import 'package:bmi/main_info/presentation/ui_screens/main_info_screen.dart';
 import 'package:bmi/onboarding/presentaion/components/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -54,28 +55,35 @@ class OnboardingScreen extends StatelessWidget {
                     height: MediaQuery.of(context).size.height * 0.03,
                   ),
                   CustomButton(
+                    onTap: () {
+                      // Navigator.of(context).push(MaterialPageRoute(
+                      //   builder: (context) => MainInfoScreen(),
+                      // ));
+                      //
+                      // Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => MainInfoScreen(),), (_)=>false);
+                      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => MainInfoScreen(),));
+                    },
                     title: 'Get Started',
-                  )
+                  ),
                 ],
               )),
             ),
           ),
           Positioned(
-            right: MediaQuery.of(context).size.width*0.25,
-            top: MediaQuery.of(context).size.height*0.22,
-            child:SvgPicture.asset('assets/images/Group (2).svg'),
+            right: MediaQuery.of(context).size.width * 0.25,
+            top: MediaQuery.of(context).size.height * 0.22,
+            child: SvgPicture.asset('assets/images/Group (2).svg'),
           ),
           Positioned(
-            right: MediaQuery.of(context).size.width*0.1,
-            top: MediaQuery.of(context).size.height*0.35,
-            child:SvgPicture.asset('assets/images/Group.svg'),
+            right: MediaQuery.of(context).size.width * 0.1,
+            top: MediaQuery.of(context).size.height * 0.35,
+            child: SvgPicture.asset('assets/images/Group.svg'),
           ),
           Positioned(
-            right: MediaQuery.of(context).size.width*0.60,
-            top: MediaQuery.of(context).size.height*0.29,
-            child:SvgPicture.asset('assets/images/Group (3).svg'),
+            right: MediaQuery.of(context).size.width * 0.60,
+            top: MediaQuery.of(context).size.height * 0.29,
+            child: SvgPicture.asset('assets/images/Group (3).svg'),
           ),
-
         ],
       ),
     );
