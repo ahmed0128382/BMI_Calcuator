@@ -1,6 +1,8 @@
 import 'package:bmi/colors.dart';
+import 'package:bmi/main_info/presentation/components/custom_choice.dart';
 import 'package:bmi/main_info/presentation/components/cutsom_text_form_with_lable.dart';
 import 'package:bmi/onboarding/presentaion/components/custom_button.dart';
+import 'package:bmi/result_screen/presentation/ui_screens/reslut_screen.dart';
 import 'package:flutter/material.dart';
 
 class MainInfoScreen extends StatefulWidget {
@@ -18,18 +20,12 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
   TextEditingController weightController = TextEditingController();
 
   bool flage = true;
-  GlobalKey <FormState> key = GlobalKey<FormState>();
+  GlobalKey<FormState> key = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery
-        .of(context)
-        .size
-        .height;
-    final width = MediaQuery
-        .of(context)
-        .size
-        .width;
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -43,7 +39,7 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: Form(
-          key:key,
+          key: key,
           child: Column(
             children: [
               CustomTextFormWithLable(
@@ -60,7 +56,18 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                 height: height * 0.01,
               ),
               CustomTextFormWithLable(
-                  label: 'BirthDate', controller: birthDateController),
+                label: 'BirthDate',
+                controller: birthDateController,
+                validator: (p0) {
+                  if (p0 == null || p0.isEmpty) {
+                    return 'birthDate can\'t be empty';
+                  }
+                  final pattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+                  if(!pattern.hasMatch(p0)){
+                    return 'please enter valid bithdate ex .2025-08-21';
+                  }
+                },
+              ),
               SizedBox(
                 height: height * 0.01,
               ),
@@ -107,7 +114,11 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                 showIncreaseAndDecreaseValue: true,
                 textInputType: TextInputType.number,
                 isInputDigits: true,
-
+                validator: (p0) {
+                  if (p0 == null || p0.isEmpty) {
+                    return 'Height can\'t be empty';
+                  }
+                },
               ),
               SizedBox(
                 height: height * 0.01,
@@ -118,16 +129,21 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                 showIncreaseAndDecreaseValue: true,
                 textInputType: TextInputType.number,
                 isInputDigits: true,
+                validator: (p0) {
+                  if (p0 == null || p0.isEmpty) {
+                    return 'Height can\'t be empty';
+                  }
+                },
               ),
               Spacer(),
               CustomButton(
                 title: 'Calculate BMI',
                 onTap: () {
                   // trigger validator
-                  if(key.currentState!.validate()){
+                  if (key.currentState!.validate()) {
                     print(nameController.text);
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ResultScreen(),));
                   }
-
                 },
               ),
               SizedBox(
@@ -141,39 +157,3 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
   }
 }
 
-
-class CustomChooice extends StatelessWidget {
-  const CustomChooice({super.key,
-    required this.imagePath,
-    required this.title,
-    this.onTap,
-    required this.isSelected});
-
-  final String imagePath, title;
-  final Function()? onTap;
-  final bool isSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            // width: isSelected ? 2:1,
-              color: isSelected ? AppColors.deepBurble : Colors.transparent)),
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(imagePath),
-            ),
-            Text(title),
-          ],
-        ),
-      ),
-    );
-  }
-}
