@@ -1,5 +1,4 @@
 import 'package:bmi/colors.dart';
-import 'package:bmi/onboarding/presentaion/components/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

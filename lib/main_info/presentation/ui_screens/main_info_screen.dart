@@ -18,136 +18,123 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
   TextEditingController weightController = TextEditingController();
 
   bool flage = true;
-  GlobalKey <FormState> key = GlobalKey<FormState>();
+  GlobalKey<FormState> key = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery
-        .of(context)
-        .size
-        .height;
-    final width = MediaQuery
-        .of(context)
-        .size
-        .width;
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'BMI',
           style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 40,
-              color: AppColors.green),
+            fontWeight: FontWeight.w900,
+            fontSize: 40,
+            color: AppColors.green,
+          ),
         ),
+        centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
-        child: Form(
-          key:key,
-          child: Column(
-            children: [
-              CustomTextFormWithLable(
-                label: 'Name',
-                controller: nameController,
-                validator: (p0) {
-                  if (p0 == null || p0.isEmpty) {
-                    return 'name can\'t be empty';
-                  }
-                  return null;
-                },
-              ),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              CustomTextFormWithLable(
-                  label: 'BirthDate', controller: birthDateController),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              Row(
-                children: [
-                  Text(
-                    'Choose Gender',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  CustomChooice(
-                    imagePath: 'assets/images/male.png',
-                    title: 'male',
-                    isSelected: flage == true,
-                    onTap: () {
-                      flage = true;
-                      setState(() {});
-                    },
-                  ),
-                  CustomChooice(
-                    imagePath: 'assets/images/female.png',
-                    title: 'male',
-                    isSelected: flage == false,
-                    onTap: () {
-                      flage = false;
-                      setState(() {});
-                    },
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: height * 0.02,
-              ),
-              CustomTextFormWithLable(
-                label: 'Your Height(cm)',
-                controller: heightController,
-                showIncreaseAndDecreaseValue: true,
-                textInputType: TextInputType.number,
-                isInputDigits: true,
-
-              ),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              CustomTextFormWithLable(
-                label: 'Your Weight(kg)',
-                controller: weightController,
-                showIncreaseAndDecreaseValue: true,
-                textInputType: TextInputType.number,
-                isInputDigits: true,
-              ),
-              Spacer(),
-              CustomButton(
-                title: 'Calculate BMI',
-                onTap: () {
-                  // trigger validator
-                  if(key.currentState!.validate()){
-                    print(nameController.text);
-                  }
-
-                },
-              ),
-              SizedBox(
-                height: height * 0.03,
-              )
-            ],
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          child: Form(
+            key: key,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CustomTextFormWithLable(
+                  label: 'Name',
+                  controller: nameController,
+                  validator: (p0) {
+                    if (p0 == null || p0.isEmpty) {
+                      return 'name can\'t be empty';
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 10),
+                CustomTextFormWithLable(
+                  label: 'BirthDate',
+                  controller: birthDateController,
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'Choose Gender',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    CustomChoice(
+                      imagePath: 'assets/images/male.png',
+                      title: 'male',
+                      isSelected: flage,
+                      onTap: () {
+                        flage = true;
+                        setState(() {});
+                      },
+                    ),
+                    CustomChoice(
+                      imagePath: 'assets/images/female.png',
+                      title: 'female',
+                      isSelected: !flage,
+                      onTap: () {
+                        flage = false;
+                        setState(() {});
+                      },
+                    ),
+                  ],
+                ),
+                SizedBox(height: 20),
+                CustomTextFormWithLable(
+                  label: 'Your Height(cm)',
+                  controller: heightController,
+                  showIncreaseAndDecreaseValue: true,
+                  textInputType: TextInputType.number,
+                  isInputDigits: true,
+                ),
+                SizedBox(height: 10),
+                CustomTextFormWithLable(
+                  label: 'Your Weight(kg)',
+                  controller: weightController,
+                  showIncreaseAndDecreaseValue: true,
+                  textInputType: TextInputType.number,
+                  isInputDigits: true,
+                ),
+                SizedBox(height: 100), // space for the bottom button
+              ],
+            ),
           ),
         ),
       ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 20),
+        child: CustomButton(
+          title: 'Calculate BMI',
+          onTap: () {
+            if (key.currentState!.validate()) {
+              print(nameController.text);
+            }
+          },
+        ),
+      ),
+      resizeToAvoidBottomInset:
+          false, // prevents button from moving up with keyboard
     );
   }
 }
 
-
-class CustomChooice extends StatelessWidget {
-  const CustomChooice({super.key,
-    required this.imagePath,
-    required this.title,
-    this.onTap,
-    required this.isSelected});
+class CustomChoice extends StatelessWidget {
+  const CustomChoice(
+      {super.key,
+      required this.imagePath,
+      required this.title,
+      this.onTap,
+      required this.isSelected});
 
   final String imagePath, title;
   final Function()? onTap;
@@ -159,7 +146,7 @@ class CustomChooice extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            // width: isSelected ? 2:1,
+              // width: isSelected ? 2:1,
               color: isSelected ? AppColors.deepBurble : Colors.transparent)),
       child: InkWell(
         onTap: onTap,
