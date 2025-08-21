@@ -6,6 +6,7 @@ class MainInfoScreen extends StatelessWidget {
   MainInfoScreen({super.key});
 
   TextEditingController nameController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class MainInfoScreen extends StatelessWidget {
               fontSize: 40,
               color: AppColors.green),
         ),
+        centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
@@ -27,11 +29,13 @@ class MainInfoScreen extends StatelessWidget {
               label: 'Name',
               controller: nameController,
             ),
-            ElevatedButton(
-                onPressed: () {
-                  print(nameController.text);
-                },
-                child: Text('Test'))
+            SizedBox(
+              height: 20,
+            ),
+            CustomTextFormWithLable(
+              label: 'Date',
+              controller: dateController,
+            ),
           ],
         ),
       ),
