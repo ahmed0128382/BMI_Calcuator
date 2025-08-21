@@ -142,7 +142,7 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                   // trigger validator
                   if (key.currentState!.validate()) {
                     print(nameController.text);
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ResultScreen(),));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ResultScreen(name: nameController.text, kHeight: heightController.text, weight: weightController.text)));
                   }
                 },
               ),
