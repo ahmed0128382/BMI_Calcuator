@@ -1,6 +1,7 @@
 import 'package:bmi/colors.dart';
 import 'package:bmi/main_info/presentation/components/cutsom_text_form_with_lable.dart';
 import 'package:bmi/onboarding/presentaion/components/custom_button.dart';
+import 'package:bmi/result_screen/presentation/ui_screens/reslut_screen.dart';
 import 'package:flutter/material.dart';
 
 class MainInfoScreen extends StatefulWidget {
@@ -59,13 +60,19 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                 CustomTextFormWithLable(
                   label: 'BirthDate',
                   controller: birthDateController,
+                  validator: (p0) {
+                    if (p0 == null || p0.isEmpty) {
+                      return 'birthDate can\'t be empty';
+                    }
+                    final pattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+                    if (!pattern.hasMatch(p0)) {
+                      return 'please enter valid bithdate ex .2025-08-21';
+                    }
+                  },
                 ),
-                SizedBox(height: 10),
-                Text(
-                  'Choose Gender',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                SizedBox(
+                  height: height * 0.01,
                 ),
-                SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -96,6 +103,11 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                   showIncreaseAndDecreaseValue: true,
                   textInputType: TextInputType.number,
                   isInputDigits: true,
+                  validator: (p0) {
+                    if (p0 == null || p0.isEmpty) {
+                      return 'Height can\'t be empty';
+                    }
+                  },
                 ),
                 SizedBox(height: 10),
                 CustomTextFormWithLable(
@@ -104,6 +116,11 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                   showIncreaseAndDecreaseValue: true,
                   textInputType: TextInputType.number,
                   isInputDigits: true,
+                  validator: (p0) {
+                    if (p0 == null || p0.isEmpty) {
+                      return 'Height can\'t be empty';
+                    }
+                  },
                 ),
                 SizedBox(height: 100), // space for the bottom button
               ],
@@ -116,8 +133,12 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
         child: CustomButton(
           title: 'Calculate BMI',
           onTap: () {
+            // trigger validator
             if (key.currentState!.validate()) {
               print(nameController.text);
+              Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => ResultScreen(),
+              ));
             }
           },
         ),
