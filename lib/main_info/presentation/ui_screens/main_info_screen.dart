@@ -5,26 +5,26 @@ import 'package:bmi/result_screen/presentation/ui_screens/reslut_screen.dart';
 import 'package:flutter/material.dart';
 
 class MainInfoScreen extends StatefulWidget {
-  MainInfoScreen({super.key});
+  const MainInfoScreen({super.key});
 
   @override
   State<MainInfoScreen> createState() => _MainInfoScreenState();
 }
 
 class _MainInfoScreenState extends State<MainInfoScreen> {
-  TextEditingController nameController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController birthDateController = TextEditingController();
+  final TextEditingController heightController = TextEditingController();
+  final TextEditingController weightController = TextEditingController();
 
-  TextEditingController birthDateController = TextEditingController();
-  TextEditingController heightController = TextEditingController();
-  TextEditingController weightController = TextEditingController();
-
-  bool flage = true;
-  GlobalKey<FormState> key = GlobalKey<FormState>();
+  bool flage = true; // true = male, false = female
+  final GlobalKey<FormState> key = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    // final width = MediaQuery.of(context).size.width;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -40,7 +40,7 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
+          physics: const BouncingScrollPhysics(),
           child: Form(
             key: key,
             child: Column(
@@ -51,28 +51,37 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                   controller: nameController,
                   validator: (p0) {
                     if (p0 == null || p0.isEmpty) {
-                      return 'name can\'t be empty';
+                      return 'Name can\'t be empty';
                     }
                     return null;
                   },
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 CustomTextFormWithLable(
-                  label: 'BirthDate',
+                  label: 'Birth Date',
                   controller: birthDateController,
-                  validator: (p0) {
-                    if (p0 == null || p0.isEmpty) {
-                      return 'birthDate can\'t be empty';
-                    }
-                    final pattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
-                    if (!pattern.hasMatch(p0)) {
-                      return 'please enter valid bithdate ex .2025-08-21';
+                  onTap: () async {
+                    DateTime? pickedDate = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime(2000),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now(),
+                    );
+                    if (pickedDate != null) {
+                      setState(() {
+                        birthDateController.text =
+                            "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
+                      });
                     }
                   },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Please select birth date";
+                    }
+                    return null;
+                  },
                 ),
-                SizedBox(
-                  height: height * 0.01,
-                ),
+                SizedBox(height: height * 0.01),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -81,8 +90,7 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                       title: 'male',
                       isSelected: flage,
                       onTap: () {
-                        flage = true;
-                        setState(() {});
+                        setState(() => flage = true);
                       },
                     ),
                     CustomChoice(
@@ -90,13 +98,12 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                       title: 'female',
                       isSelected: !flage,
                       onTap: () {
-                        flage = false;
-                        setState(() {});
+                        setState(() => flage = false);
                       },
                     ),
                   ],
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 CustomTextFormWithLable(
                   label: 'Your Height(cm)',
                   controller: heightController,
@@ -107,9 +114,10 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                     if (p0 == null || p0.isEmpty) {
                       return 'Height can\'t be empty';
                     }
+                    return null;
                   },
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 CustomTextFormWithLable(
                   label: 'Your Weight(kg)',
                   controller: weightController,
@@ -118,167 +126,49 @@ class _MainInfoScreenState extends State<MainInfoScreen> {
                   isInputDigits: true,
                   validator: (p0) {
                     if (p0 == null || p0.isEmpty) {
-                      return 'Height can\'t be empty';
+                      return 'Weight can\'t be empty';
                     }
+                    return null;
                   },
                 ),
-                SizedBox(height: 100), // space for the bottom button
+                const SizedBox(height: 100), // space for the bottom button
               ],
             ),
           ),
         ),
       ),
-      //   child: Form(
-      //     key: key,
-      //     child: Column(
-      //       children: [
-      //         CustomTextFormWithLable(
-      //           label: 'Name',
-      //           controller: nameController,
-      //           validator: (p0) {
-      //             if (p0 == null || p0.isEmpty) {
-      //               return 'name can\'t be empty';
-      //             }
-      //             return null;
-      //           },
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.01,
-      //         ),
-      //         CustomTextFormWithLable(
-      //           label: 'BirthDate',
-      //           controller: birthDateController,
-      //           validator: (p0) {
-      //             if (p0 == null || p0.isEmpty) {
-      //               return 'birthDate can\'t be empty';
-      //             }
-      //             final pattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
-      //             if (!pattern.hasMatch(p0)) {
-      //               return 'please enter valid bithdate ex .2025-08-21';
-      //             }
-      //           },
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.01,
-      //         ),
-      //         Row(
-      //           children: [
-      //             Text(
-      //               'Choose Gender',
-      //               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-      //             ),
-      //           ],
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.01,
-      //         ),
-      //         Row(
-      //           mainAxisAlignment: MainAxisAlignment.spaceAround,
-      //           children: [
-      //             CustomChoice(
-      //               imagePath: 'assets/images/male.png',
-      //               title: 'male',
-      //               isSelected: flage == true,
-      //               onTap: () {
-      //                 flage = true;
-      //                 setState(() {});
-      //               },
-      //             ),
-      //             CustomChoice(
-      //               imagePath: 'assets/images/female.png',
-      //               title: 'female',
-      //               isSelected: flage == false,
-      //               onTap: () {
-      //                 flage = false;
-      //                 setState(() {});
-      //               },
-      //             ),
-      //           ],
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.02,
-      //         ),
-      //         CustomTextFormWithLable(
-      //           label: 'Your Height(cm)',
-      //           controller: heightController,
-      //           showIncreaseAndDecreaseValue: true,
-      //           textInputType: TextInputType.number,
-      //           isInputDigits: true,
-      //           validator: (p0) {
-      //             if (p0 == null || p0.isEmpty) {
-      //               return 'Height can\'t be empty';
-      //             }
-      //           },
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.01,
-      //         ),
-      //         CustomTextFormWithLable(
-      //           label: 'Your Weight(kg)',
-      //           controller: weightController,
-      //           showIncreaseAndDecreaseValue: true,
-      //           textInputType: TextInputType.number,
-      //           isInputDigits: true,
-      //           validator: (p0) {
-      //             if (p0 == null || p0.isEmpty) {
-      //               return 'Height can\'t be empty';
-      //             }
-      //           },
-      //         ),
-      //         Spacer(),
-      //         CustomButton(
-      //           title: 'Calculate BMI',
-      //           onTap: () {
-      //             // trigger validator
-      //             if (key.currentState!.validate()) {
-      //               print(nameController.text);
-      //               Navigator.of(context).push(MaterialPageRoute(
-      //                   builder: (context) => ResultScreen(
-      //                       name: nameController.text,
-      //                       kHeight: heightController.text,
-      //                       weight: weightController.text)));
-      //             }
-      //           },
-      //         ),
-      //         SizedBox(
-      //           height: height * 0.03,
-      //         )
-      //       ],
-      //     ),
-      //   ),
-      // ),
-
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 20),
         child: CustomButton(
           title: 'Calculate BMI',
           onTap: () {
-            // trigger validator
             if (key.currentState!.validate()) {
-              print(nameController.text);
               Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => ResultScreen(
-                    name: nameController.text,
-                    kHeight: heightController.text,
-                    weight: weightController.text),
+                  name: nameController.text,
+                  kHeight: heightController.text,
+                  weight: weightController.text,
+                  birthDate: birthDateController.text, // 👈 add this
+                  gender: flage ? "male" : "female",
+                ),
               ));
             }
           },
         ),
       ),
-      resizeToAvoidBottomInset:
-          false, // prevents button from moving up with keyboard
+      resizeToAvoidBottomInset: false,
     );
   }
 }
 
 class CustomChoice extends StatelessWidget {
-  const CustomChoice(
-      {super.key,
-      required this.imagePath,
-      required this.title,
-      this.onTap,
-      required this.isSelected});
+  const CustomChoice({
+    super.key,
+    required this.imagePath,
+    required this.title,
+    this.onTap,
+    required this.isSelected,
+  });
 
   final String imagePath, title;
   final Function()? onTap;
@@ -288,10 +178,11 @@ class CustomChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-              // width: isSelected ? 2:1,
-              color: isSelected ? AppColors.deepBurble : Colors.transparent)),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isSelected ? AppColors.deepBurble : Colors.transparent,
+        ),
+      ),
       child: InkWell(
         onTap: onTap,
         child: Column(

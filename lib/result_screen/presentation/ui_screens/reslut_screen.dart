@@ -11,11 +11,15 @@ class ResultScreen extends StatefulWidget {
     required this.name,
     required this.kHeight,
     required this.weight,
+    required this.birthDate,
+    required this.gender,
   });
 
   final String name;
   final String kHeight;
   final String weight;
+  final String birthDate; // 👈 new
+  final String gender;
 
   @override
   State<ResultScreen> createState() => _ResultScreenState();
@@ -38,7 +42,7 @@ class _ResultScreenState extends State<ResultScreen> {
         'https://api.apiverve.com/v1/bmicalculator?height=$height&weight=$weight&unit=$unit',
         options: Options(
           headers: {
-            'X-API-Key': "ff870e7d-5d78-4309-82bc-0b5e0347db0f",
+            'X-API-Key': "d56813a4-b981-44cd-ad94-c8018514b70e",
             "Accept": "application/json"
           },
         ),
@@ -51,6 +55,28 @@ class _ResultScreenState extends State<ResultScreen> {
     } catch (e) {
       debugPrint("General error: $e");
       throw e;
+    }
+  }
+
+  int _calculateAge(String birthDate) {
+    try {
+      // assuming format dd/MM/yyyy (because you saved it like that in MainInfoScreen)
+      final parts = birthDate.split("-");
+      final day = int.parse(parts[0]);
+      final month = int.parse(parts[1]);
+      final year = int.parse(parts[2]);
+
+      final birth = DateTime(year, month, day);
+      final today = DateTime.now();
+
+      int age = today.year - birth.year;
+      if (today.month < birth.month ||
+          (today.month == birth.month && today.day < birth.day)) {
+        age--;
+      }
+      return age;
+    } catch (e) {
+      return 0; // fallback if parsing fails
     }
   }
 
@@ -116,8 +142,8 @@ class _ResultScreenState extends State<ResultScreen> {
                                   color: AppColors.white,
                                 ),
                               ),
-                              const Text(
-                                'A 23 years old male.',
+                              Text(
+                                "A ${_calculateAge(widget.birthDate)} years old ${widget.gender}.",
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 15,
@@ -256,7 +282,8 @@ class _ResultScreenState extends State<ResultScreen> {
                     onTap: () {
                       Navigator.of(context).pop();
                     },
-                  )
+                  ),
+                  SizedBox(height: height * 0.02),
                 ],
               ),
             ),
